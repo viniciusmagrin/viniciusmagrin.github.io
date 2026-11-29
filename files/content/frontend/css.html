@@ -152,12 +152,58 @@
             </code></pre>
 
             <h3>Elementos de Nivel Inline, Block e Inline-Block</h3>
+
             <h4>Elementos de Nivel Inline</h4>
             <p>Elementos Inline só tomam o quanto precisarem de largura e nao iniciam em uma nova linha.
                 Esses elementos flutuam dentro do conteudo, permitindo que texto e outros elementos inline
                 apareçam ao lado deles. Elementos inline comuns sao <code>span</code>, <code>a</code>,
                 e <code>img</code>.
             </p>
+
+            <h4>Elementos de Nivel Block</h4>
+            <p>Elementos de bloco começam em uma nova linha e pegam toda a largura disponível por padrao, 
+                esticando em toda a largura do container. Alguns elementos de bloco comuns sao <code>div</code>, 
+                <code>p</code>, e <code>section</code>.</p>
+
+            <h4>Elementos de Nivel Inline-Block</h4>
+            <p>Elementos de nivel <code>inline-block</code> sao montados usando a propriedade <code>display</code>. 
+                Esses elementos se comportam como elementos inline, mas podem ter sua <code>width</code> e <code>height</code> 
+                definidos como se fossem elementos de nivel bloco.</p>
+
+            <h3>Margem <code>margin</code> e Preenchimento <code>padding</code></h3>
+            <p>A propriedade <code>margin</code> é usada para aplicar espaço fora do elemento, entre a borda do elemento e 
+                os elementos em volta.</p>
+            <p>A propriedade <code>padding</code> é usada para aplicar espaço dentro do elemento, entre o conteudo e 
+                sua borda.</p>
+            <h4>Margem Rapida</h4>
+            <p>Voce pode especificar de 1 a 4 valores para especificar os lados da margem rapidamente:</p>
+            <ul>
+                <li>Um valor aplica para os 4 lados</li>
+                <li>Dois valores setam <code>top</code> / <code>bottom</code> e <code>right</code> e <code>left</code>.</li>
+                <li>Tres valores setam <code>top</code>, horizontal (<code>right</code> e <code>left</code>) e <code>bottom</code></li>
+                <li>Quatro valores setam <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code>.</li>
+            </ul>
+
+            <h4>Preenchimento Rapido</h4>
+            <p>Voce pode especificar de 1 a 4 valores de <code>padding</code>:</p>
+            <ul>
+                <li>Um valor aplica para os quatro lados</li>
+                <li>Dois valores setam <code>top</code> / <code>bottom</code> e <code>right</code> e <code>left</code>.</li>
+                <li>Tres valores setam <code>top</code>, horizontal (<code>right</code> e <code>left</code>) e <code>bottom</code></li>
+                <li>Quatro valores setam <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code>.</li>
+            </ul>
+
+            <h3>Especificidade do CSS</h3>
+            <h4>Especificidade do CSS Inline</h4>
+            <p>O CSS Inline tem a maior especificidade porque é aplicado diretamente no elemento. Este 
+                sobreescreve qualquer CSS interno ou externo. O valor de especificidade para estilos inline é 
+                (1, 0, 0, 0).
+            </p>
+            <h3>Especificidade do CSS Interno</h3>
+            <p>O CSS interno é definido com um elemento <code>style</code> na seção <code>head</code> do 
+                documento HTML. Tem menor especificidade que estilos inline. Tanto o CSS interno quanto o externo 
+                tem o mesmo nível de especificidade, que é determinado pelos seus seletores, nao sua localizaçao.</p>
+            
 
 
 
