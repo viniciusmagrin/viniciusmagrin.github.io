@@ -20,55 +20,101 @@
         <div class="conteudo">
             <h2>Linguagem Java</h2>
             <h3>Estrutura basica em um exemplo:</h3>
-            <p>Abaixo temos a estrutura basica de codigo java:</p>
+            <p>Abaixo temos um exemplo basico de orientaçao a objeto, onde é informado o nome, modelo e ano de um veiculo. Ele depois imprime:</p>
+            <h3>Definição da Classe Carro:</h3>
             <pre><code>
-package classes_e_objetos;
+package Classes_e_Objetos;
+
+public class Carro {
+	// atributos
+	private String nome;
+	private String modelo;
+	private int ano;
+	
+	// metodos
+	// construtor
+	Carro(String nome, String modelo, int ano){
+		this.nome = nome;
+		this.modelo = modelo;
+		this.ano = ano;
+	}
+	
+	// getters e setters
+	// nome
+	public String getNome() {
+		return nome;
+	}
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+	
+	//modelo
+	public String getModelo() {
+		return modelo;
+	}
+	public void setModelo(String modelo) {
+		this.modelo = modelo;
+	}
+	
+	//ano
+	public int getAno() {
+		return ano;
+	}
+	public void setAno(int ano) {
+		this.ano = ano;
+	}
+	
+	// outros metodos
+	void exibirInformacoes(String nome, String modelo, int ano) {
+		System.out.println("Nome do carro: " + nome);
+		System.out.println("Modelo do carro:" + modelo);
+		System.out.println("Ano do carro: " + ano);
+	}
+	
+}
+
+            </code></pre>
+            
+            <h3>Definiçao da classe Main</h3>
+            <p>A classe main controla a execuçao do codigo</p>
+            <pre><code>
+package Classes_e_Objetos;
 
 import java.util.Scanner;
 
 public class Exemplo1_Classes_e_Objetos {
-    public static void main(String[] args) {
-
-        Scanner teclado = new Scanner(System.in);
-
-        System.out.print("Digite o nome do carro: ");
-        String nome = teclado.nextLine();
-
-        System.out.print("Digite o modelo do carro: ");
-        String modelo = teclado.nextLine();
-
-        System.out.print("Digite o ano do carro: ");
-        int ano = teclado.nextInt();
-
-        Carro meuCarro = new Carro(nome, modelo, ano);
-
-        meuCarro.exibirInformacoes();
-
-        teclado.close();
-
-    }
-
+	public static void main (String [] args) {
+		Scanner teclado = new Scanner(System.in);
+		System.out.print("Digite o nome do carro: ");
+		String nome = teclado.nextLine();
+		
+		System.out.print("Digite o modelo do carro: ");
+		String modelo = teclado.nextLine();
+		
+		System.out.println("Digite o ano do carro: ");
+		int ano = teclado.nextInt();
+		
+		Carro meuCarro = new Carro(nome, modelo, ano);	
+		
+		meuCarro.exibirInformacoes(nome, modelo, ano);
+ 		
+		teclado.close();
+		
+	}
 }
 
-class Carro {
-    String nome;
-    String modelo;
-    int ano;
-
-    Carro(String nome, String modelo, int ano){
-        this.nome = nome;
-        this.modelo = modelo;
-        this.ano = ano;
-    }
-
-    void exibirInformacoes(){
-        System.out.println("\n====== INFORMACOES DO CARRO =====");
-        System.out.println("Nome: " + nome);
-        System.out.println("Modelo: " + modelo);
-        System.out.println("Ano: " + ano);
-        System.out.println("====================================");
-    }
-}
+            </code></pre>
+            
+            
+            <h3>Resultado da execuçao:</h3>
+            <pre><code>
+Digite o nome do carro: carro 1
+Digite o modelo do carro: amarok
+Digite o ano do carro: 
+2013
+Nome do carro: carro 1
+Modelo do carro:amarok
+Ano do carro: 2013
             </code></pre>
 
             <h3>Explicação:</h3>

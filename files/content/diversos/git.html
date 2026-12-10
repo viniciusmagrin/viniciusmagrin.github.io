@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <script src="/js/analytics.js" async></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinicius Magrin</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div id="tudo">
+        <!--Cabecalho-->
+        <div id="cabecalho">
+            <h1>GIT</h1>
+            <h3>GIT é um programa criado por Linus Torvalds para controle de versionamento.</h3>
+        </div>
+
+        <!--Conteudo da pagina-->
+        <div class="conteudo">
+            <h2>Git</h2>
+				<h3>Configuracoes iniciais</h3>
+					<p>Quando voce instala o Git em seu computador pela primeira vez, ele pede a criaçao de um nome e um dominio, que fique facil identificar quem programou e com que computador. Com isso fica facil identificar onde estao os arquivos originais.</p>
+					<pre><code>
+git config --global user.name "Your Name"
+git config --global user.email "your_email@example.com"
+					</code></pre>
+				
+				<h3>Clonar de um repositorio do GitHub</h3>
+					<code>git clone git@github.com:user/repo.git</code>
+					
+				<h3>Pegar mudanças no servidor de arquivos (GitHub)</h3>
+					<p>Normalmente os arquivos estao disponíveis no GitHub ou outro site do genero. Para pegar as mudanças:</p>
+					<p><code>git status</code>: Para checar mudanças nao comittadas que podem entrar em conflito com o codigo local.</p>
+					<p><code>git fetch origin</code>: Faz o download das ultimas atualizaçoes do servidor sem modificar a base local.</p>
+					<p><code>git pull origin &lt;branch-name&gt;</code>: Busca e mescla imediatamente o branch remoto ao seu branch local atual.</p>
+					<p><code>git pull --rebase origin &lt;branch-name&gt;</code>: Alternativa: Puxa com um rebase (historico limpo). Mantem um historico de commit linear auto gerado</p>
+					
+				<h3>Enviar mudanças locais para o servidor</h3>
+					<p>Para enviar mudanças ao servidor, dentro da pasta que voce quer sincronizar:</p>
+					<ol>
+						<li><code>git init</code>: Cria o arquivo .git</li>
+						<li><code>git remote add origin git@github.com:user/repo.git</code> se usando SSH</li>
+						<p>ENVIAR UM COMMIT PARA O SERVIDOR: Para simplesmente criar um commit e dar push, faças os itens 3, 4 e 5 abaixo:</p>
+						<li><code>git add &lt;filename&gt;</code> ou <code>git add .</code> para adicionar todos os arquivos na pasta raiz</li>
+						<li><code>git commit -m "informaçoes sobre o commit"</code>: Aqui ele cria o pacote que sera commitado no servidor.</li>
+						<li>git push</li>: Envia e sincroniza as alteraçoes no servidor.						
+					</ol>
+				
+				<h3> Tratamento de erros</h3>
+					<h4>Erro circular de pull e push:</h4>
+						<p>Eventualmente pode ocorrer um erro circular, onde ele fica pedindo pra dar pull, e depois que voce faz o pull, ele pede o push, e fica alternando assim. Para tratar esse erro, deve proceder:</p>
+						<ol>
+							<p><li><code>git stash</code>: Salva temporariamente e limpa as mudanças locais nao comittadas</li></p>
+							<p><li><code>git pull --rebase</code>: Busca as atualizaçoes remotas e as aplica de forma limpa</li></p>
+							<p><li><code>git stash pop</code>: Restaura suas mudanças locais em cima do branch atualizado</li></p>
+							<li><code>git add .</code></li>
+							<li><code>git commit -m "message"</code></li>
+							<li><code>git push</code></li>
+						</ol>
+						
+              
+              
+        </div>
+
+    </div>
+
+<script src="/js/busca_topo.js"></script>
+<script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+<script src="/js/utteranc.js"></script>
+
+  
+</body>
+</html>
