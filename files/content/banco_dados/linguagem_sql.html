@@ -18,7 +18,75 @@
         <!--Conteudo da pagina-->
         <div class="conteudo">
             <h2>Linguagem SQL</h2>
-              <p>A linguagem SQL...</p>
+              <p>A linguagem SQL é uma linguagem de script usada para comunicaçao com o Sistema Gerenciador 
+                de banco de dados (SGDB).
+              </p>
+              <h3>Banco de Dados PosgresSQL</h3>
+              <p>Para abrir uma conexao: <code>psql -U postgres -d &lt;databaseName&gt;</code></p>
+              <p>Conectar em localhost: <code>psql -h 127.0.0.1 -p 5432 -U usuario -d database</code></p>
+
+              <p>Exibe as databases: <code>\l</code></p>
+              <p>Para mudar de database: <code>\c &lt;databaseName&gt;</code></p>
+              <p>Mostrar a base de dados que esta conectado: <code>\conninfo</code></p>
+
+              <p>Exibe as tabelas do banco atual: <code>\dt</code></p>
+              <p>Sair do psql: <code>\q</code></p>
+
+
+              <h4>Queries SQL</h4>
+              <p>Criar base de dados: <code>CREATE DATABASE &lt;databaseName&gt;;</code></p>
+              <p>Criar tabela: <code>CREATE TABLE products (id serial, name VARCHAR (255), delivery_orders INT);</code></p>
+
+              <h4>Tipos de dados</h4>
+              <p>Numericos: INTEGER, FLOAT, SERIAL, DECIMAL</p>
+              <p>Date e Time: TIMESTAMP, DATE, TIME</p>
+              <p>Character e String: CHAR, VARCHAR, TEXT</p>
+              <p>Unicode: NTEXT, NVARCHAR (O N significa National Character Set)</p>
+              <p>Binary: dados nao textuais, imagens, audio, arquivos de video</p>
+              <p>Misc: XML e tabelas</p>
+
+              <p>INTEGER: 4 bytes, SMALL INT: 2 bytes, BIG INT: 8 bytes</p>
+              
+              <p>Tipo de dado SERIAL: Cria um campo de numero inteiro, unico e auto-incremental</p>
+              <p>Ex no PostgreSQL: <code>id SERIAL</code></p>
+              <p>Ex no MySQL: <code>id INT AUTO_INCREMENT</code></p>
+
+              <p><code>nome VARCHAR(50)</code> Campo de texto, definido com até 50 caracteres</p>
+              <p><code>nome TEXT</code> Armazena texto de qualquer tamanho</p>
+              
+              <h4>Operaçoes com Data e Hora</h4>
+              <p>
+              <pre><code>
+                event_date DATE;
+                start_time TIME;
+                event_timestamp TIMESTAMP;
+                event_timestamp TIMESTAMP WITH TIME ZONE;
+                is_active BOOLEAN
+                </code></pre>
+                Obs: <br>
+                <code>event_timestamp TIMESTAMP;</code>: Combina data e hora <br>
+                <code>is_active BOOLEAN;</code>: Verdadeiro ou falso
+              </p>
+
+              <h4>Operaçoes com tabelas e dados</h4>
+              <p><code>CREATE TABLE dogs (id SERIAL, name VARCHAR(100), age INTEGER);</code></p>
+
+              <p>Inserindo dados:</p>
+              <pre><code>
+                INSERT INTO dogs(name, age) VALUES ('Gino', 3);
+                INSERT INTO dogs VALUES ('Gino', 3); // Essa sintaxe é valida, mas pode causar erros se houver campo de id serial
+                INSERT INTO dogs (name, age)
+                VALUES
+                    ('Gino', 3),
+                    ('Nora', 2);
+              </code></pre>
+
+
+
+
+
+
+
         </div>
 
     </div>
